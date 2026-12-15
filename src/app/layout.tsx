@@ -1,16 +1,11 @@
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
-import { Geist, IBM_Plex_Mono } from "next/font/google";
+import { Archivo } from "next/font/google";
 import { pageMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-const plexMono = IBM_Plex_Mono({
-  variable: "--font-plex-mono",
-  subsets: ["latin"],
-  weight: "400",
-});
+const archivo = Archivo({ variable: "--font-archivo", subsets: ["latin"], axes: ["wdth"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -21,8 +16,8 @@ export const viewport: Viewport = { themeColor: "#ffd400" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${plexMono.variable} antialiased`}>
-      <body className="bg-bg font-sans text-fg">
+    <html lang="en" className={`${archivo.variable} antialiased`}>
+      <body className="bg-white font-sans text-lg leading-relaxed text-black">
         {children}
         <Analytics />
       </body>

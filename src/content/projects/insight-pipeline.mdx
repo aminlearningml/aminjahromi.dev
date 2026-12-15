@@ -3,47 +3,50 @@ export const meta = {
   summary:
     "Explore business opportunities in the Netherlands by industry, with estimates of how hard each is to start and how profitable it could be.",
   status: "live",
-  stack: "ts · supabase · gemini · vercel",
-  role: "solo build",
+  stack: "TypeScript, TanStack Start, Supabase, the Gemini API and Vercel",
   order: 1,
-  links: { app: "TODO", code: "TODO" },
+  links: {
+    app: "https://insight-pipeline-tau.vercel.app",
+    code: "https://github.com/aminlearningml/insight-pipeline",
+  },
 };
 
-## problem
+## Problem
 
-Someone who wants to start a business in the Netherlands has to work out which industries are realistic for them: how hard it is to get going, and whether it could pay off. Insight Pipeline puts a first answer to both questions in one place.
+I built this while looking for a business idea of my own. Most businesses that work sit in a niche, and it can take years to find the one that fits you. I wanted a quick way to scan industries, pick out the ideas worth a closer look, and spend real time only on the ones that feel close to home.
 
-[TODO: what made you build this, and who is it for?]
-
-## build
+## What I built
 
 - A view of business opportunities, organised by industry.
-- An estimate of startup difficulty and profitability for each one.
-- An AI chat for follow-up questions. Chats are saved, so you can come back to them.
+- Scores from 1 to 10 for how hard each idea is to start and how profitable it could be, plus rough cost estimates.
+- An optional search of European patent records.
+- An AI chat for follow-up questions, with saved chats you can come back to.
 
-I prototyped it in Lovable and developed it further with Claude.
+I made the first prototype in Lovable and developed it further with Claude.
 
-## architecture
+## Architecture
 
 <Diagram
   caption="The main parts and what each one does."
   steps={[
-    [{ name: "web app", note: "hosted on vercel" }],
+    [{ name: "Web app", note: "TanStack Start on Vercel" }],
     [
-      { name: "gemini api", note: "language model" },
-      { name: "supabase", note: "auth, storage" },
+      { name: "Gemini API", note: "Scores and chat, with Google Search" },
+      { name: "Supabase", note: "Accounts, profiles, saved chats" },
+      { name: "Eurostat, patents", note: "Sector codes, patent records" },
     ],
   ]}
 />
 
-[TODO: where the Gemini calls run, how the estimates are produced, and what is stored.]
+The AI calls run on the server through the Gemini SDK, which uses Google Search to ground its answers. Without a Gemini key, the app falls back to a GPT model with no web search. The only other outside data is Eurostat sector codes and, if configured, European patent records. Neither includes financial figures.
 
-## decisions
+## Decisions
 
-- **Prototype in Lovable, then continue with Claude.** [TODO: what the prototype got you, and what had to be rewritten.]
-- **Supabase for auth and storage.** [TODO: why this, and what you gave up.]
-- **Model-generated estimates.** They are estimates, not financial advice. [TODO: how you check them, and where they fall short.]
+- **Keep the Lovable base.** I kept TanStack Start, Supabase and the server-side AI calls. With Claude, I added the scorecard, cost estimates, profiles, patent search and the Vercel deployment.
+- **Use Supabase.** I needed relational data, sign-in and separate data for each user in one place.
+- **Scores, not forecasts.** The model sets each score from a prompt, and the overall score is a weighted average. Nothing calculates real profit, and the estimates aren't checked yet. They help you sort ideas; they don't make a business case.
 
-## next
+## Next
 
-[TODO: what you would do next.]
+- Check the estimates against real data.
+- Ask users about their background and preferences, then suggest ideas that fit.

@@ -1,0 +1,52 @@
+export const meta = {
+  title: "Payments Docs Assistant",
+  summary:
+    "Answers payment integration questions from public payment-provider docs, and cites its sources.",
+  status: "in progress",
+  stack: "retrieval (RAG), a Jev classifier and MCP",
+  order: 3,
+  links: {
+    app: "",
+    code: "",
+  },
+};
+
+<Fill ask="What works today, and what does not yet?">
+
+</Fill>
+
+## Problem
+
+Answers to payment integration questions are spread across long provider docs. An assistant can find them faster, but a wrong answer about payments is expensive, so every answer has to show where it came from.
+
+## What I'm building
+
+- Retrieval over public payment-provider docs.
+- Answers that cite their sources.
+- An eval set that tracks answer quality.
+
+## Architecture
+
+<Diagram
+  caption="A question's path to an answer. The eval set measures the quality of the result."
+  steps={[
+    [{ name: "Question", note: "About an integration" }],
+    [{ name: "Jev classifier", note: "Routes the question" }],
+    [{ name: "Retrieval", note: "Exposed as an MCP server" }],
+    [{ name: "Answer", note: "With cited sources" }],
+  ]}
+/>
+
+## Decisions
+
+- **Classify before retrieving.** A Jev classifier routes each question before any search happens.
+- **Retrieval as an MCP server.** Other AI tools that support MCP can use the same search.
+- **An eval set.** Changes can be measured instead of judged by feel.
+
+<Fill ask="Which routes does the classifier pick from, and why a classifier? What does MCP cost in complexity? How big is the eval set, and how is it scored?">
+
+</Fill>
+
+<Fill title="Next" ask="What is the next milestone?">
+
+</Fill>

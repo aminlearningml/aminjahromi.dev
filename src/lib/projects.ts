@@ -7,11 +7,9 @@ export type ProjectMeta = {
   summary: string;
   status: "live" | "built" | "in progress";
   stack: string;
-  role: string;
   /** Position on the homepage, lowest first. */
   order: number;
-  /** Use "TODO" for a link that is still missing; leave the key out if there is none. */
-  links: { app?: string; code?: string };
+  links: { app: string; code: string };
 };
 
 export type Project = { slug: string; meta: ProjectMeta; Content: MDXContent };

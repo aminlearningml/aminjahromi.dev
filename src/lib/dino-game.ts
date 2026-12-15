@@ -229,7 +229,8 @@ export function createDinoGame(
     canvas.height = Math.round(clientHeight * ratio);
     // A whole number of screen pixels per sprite pixel keeps the edges sharp.
     const fit = Math.min(3, clientHeight / FIELD_HEIGHT, clientWidth / MIN_VIEW);
-    unit = Math.floor(fit * ratio) / ratio;
+    // Never zero: that would make the track endlessly wide and freeze the page.
+    unit = Math.max(1, Math.floor(fit * ratio)) / ratio;
     const oldWidth = width;
     width = clientWidth / unit;
     // Line the dinosaur up with the page's text column.

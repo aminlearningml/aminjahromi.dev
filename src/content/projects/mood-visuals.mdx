@@ -2,44 +2,44 @@ export const meta = {
   title: "Mood Visuals",
   summary:
     "Sets the mood for music sessions by streaming public-domain footage from Archive.org, with live effects and speed control.",
-  status: "built",
-  stack: "archive.org · [TODO]",
-  role: "[TODO]",
+  status: "live",
+  stack: "TypeScript, Vite, CSS and SVG filters, canvas 2D and Vercel",
   order: 2,
-  links: { app: "TODO", code: "TODO" },
+  links: {
+    app: "https://visual-feed.vercel.app",
+    code: "https://github.com/aminlearningml/visual-feed",
+  },
 };
 
-## problem
+## Problem
 
-A music session feels different with something on the screen. Mood Visuals gives you moving images to play along to, without having to find and edit footage first.
+A music session feels different with something on the screen. Mood Visuals gives you moving images to play along to, so you don't have to find and edit footage first.
 
-[TODO: what made you build this, and how do you use it?]
+I keep it running while I make music. I pick a collection or leave it on random, then change the look and speed as the track takes shape.
 
-## build
+## What I built
 
-- Streams public-domain footage from Archive.org.
-- Applies visual effects live, while the footage plays.
-- Lets you change the playback speed.
+- A stream of public-domain footage from Archive.org.
+- Four looks, applied live: Noir, VHS, Ghost Trails and Clean.
+- Playback speed you can change as it plays.
 
-## architecture
+## Architecture
 
 <Diagram
   caption="Footage goes from the archive to the screen, with the controls applied on the way."
   steps={[
-    [{ name: "archive.org", note: "public-domain footage" }],
-    [{ name: "web app", note: "effects, playback speed" }],
-    [{ name: "screen" }],
+    [{ name: "Archive.org", note: "Public-domain footage" }],
+    [{ name: "Web app", note: "Effects and playback speed" }],
+    [{ name: "Screen", note: "Plays during the session" }],
   ]}
 />
 
-[TODO: how clips are chosen, and how the effects are rendered.]
+It's a static single-page app with no framework, backend or API keys. It picks one of 11 Archive.org collections at random, or the one you pin, and loops the clip until you ask for another. Most collections are limited to material from before 1980, so modern uploads don't crowd out the vintage footage.
 
-## decisions
+The effects use CSS filters, SVG filters and a 2D canvas, without WebGL. Noir is high-contrast grayscale with a flicker. VHS adds tape smear, sepia, jitter and a rolling band. Ghost Trails draws each frame over a fading copy of the last, so movement leaves trails.
 
-- **Public-domain footage from Archive.org.** [TODO: why this source, and what its limits are.]
-- **Streaming the footage.** [TODO: how you handle slow or missing clips.]
-- **Live effects.** [TODO: the technique you picked and what it costs in performance.]
+## Decisions
 
-## next
-
-[TODO: what you would do next.]
+- **No `crossorigin` on the video.** Archive.org download links redirect to servers that don't send CORS headers, so setting it stopped files from loading. Without it, the canvas can't read pixels back, but the trails only need to draw.
+- **Expect broken clips.** Some items have no MP4 or fail at random. Each lookup tries up to six items, skips tiny files and prefers H.264. If nothing plays within 12 seconds, the app moves on.
+- **Work around messy metadata.** Parentheses in filenames caused 500 errors until I escaped them. The pre-1980 filter also dropped items with no year, which emptied three collections, so those run unfiltered.
