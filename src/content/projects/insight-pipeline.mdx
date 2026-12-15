@@ -1,0 +1,49 @@
+export const meta = {
+  title: "Insight Pipeline",
+  summary:
+    "Explore business opportunities in the Netherlands by industry, with estimates of how hard each is to start and how profitable it could be.",
+  status: "live",
+  stack: "ts · supabase · gemini · vercel",
+  role: "solo build",
+  order: 1,
+  links: { app: "TODO", code: "TODO" },
+};
+
+## problem
+
+Someone who wants to start a business in the Netherlands has to work out which industries are realistic for them: how hard it is to get going, and whether it could pay off. Insight Pipeline puts a first answer to both questions in one place.
+
+[TODO: what made you build this, and who is it for?]
+
+## build
+
+- A view of business opportunities, organised by industry.
+- An estimate of startup difficulty and profitability for each one.
+- An AI chat for follow-up questions. Chats are saved, so you can come back to them.
+
+I prototyped it in Lovable and developed it further with Claude.
+
+## architecture
+
+<Diagram
+  caption="The main parts and what each one does."
+  steps={[
+    [{ name: "web app", note: "hosted on vercel" }],
+    [
+      { name: "gemini api", note: "language model" },
+      { name: "supabase", note: "auth, storage" },
+    ],
+  ]}
+/>
+
+[TODO: where the Gemini calls run, how the estimates are produced, and what is stored.]
+
+## decisions
+
+- **Prototype in Lovable, then continue with Claude.** [TODO: what the prototype got you, and what had to be rewritten.]
+- **Supabase for auth and storage.** [TODO: why this, and what you gave up.]
+- **Model-generated estimates.** They are estimates, not financial advice. [TODO: how you check them, and where they fall short.]
+
+## next
+
+[TODO: what you would do next.]

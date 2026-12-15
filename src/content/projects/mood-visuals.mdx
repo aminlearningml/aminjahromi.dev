@@ -1,0 +1,45 @@
+export const meta = {
+  title: "Mood Visuals",
+  summary:
+    "Sets the mood for music sessions by streaming public-domain footage from Archive.org, with live effects and speed control.",
+  status: "built",
+  stack: "archive.org · [TODO]",
+  role: "[TODO]",
+  order: 2,
+  links: { app: "TODO", code: "TODO" },
+};
+
+## problem
+
+A music session feels different with something on the screen. Mood Visuals gives you moving images to play along to, without having to find and edit footage first.
+
+[TODO: what made you build this, and how do you use it?]
+
+## build
+
+- Streams public-domain footage from Archive.org.
+- Applies visual effects live, while the footage plays.
+- Lets you change the playback speed.
+
+## architecture
+
+<Diagram
+  caption="Footage goes from the archive to the screen, with the controls applied on the way."
+  steps={[
+    [{ name: "archive.org", note: "public-domain footage" }],
+    [{ name: "web app", note: "effects, playback speed" }],
+    [{ name: "screen" }],
+  ]}
+/>
+
+[TODO: how clips are chosen, and how the effects are rendered.]
+
+## decisions
+
+- **Public-domain footage from Archive.org.** [TODO: why this source, and what its limits are.]
+- **Streaming the footage.** [TODO: how you handle slow or missing clips.]
+- **Live effects.** [TODO: the technique you picked and what it costs in performance.]
+
+## next
+
+[TODO: what you would do next.]

@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #ffffff;
+  --fg: #1b1a17;
+  --muted: #645f54;
+  --line: #cfc8b8;
+  --accent: #b23a00; /* signal orange, darkened to keep text contrast above 4.5:1 */
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+}
+
+/* Write-up sections number themselves: 01 / problem, 02 / build, ... */
+.write-up {
+  counter-reset: section;
+}
+.write-up h2::before {
+  counter-increment: section;
+  content: counter(section, decimal-leading-zero) " / ";
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
