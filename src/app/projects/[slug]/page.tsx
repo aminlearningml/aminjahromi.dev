@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getProject, projectSlugs } from "@/lib/projects";
-import { Placeholder } from "@/components/fill";
 import { pageMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
 import { sentence } from "@/lib/text";
@@ -48,11 +47,6 @@ export default async function ProjectPage({ params }: Props) {
           <p className="mt-4">
             {sentence(meta.status)}. Uses {meta.stack}.
           </p>
-          {links.length < 2 && (
-            <Placeholder>
-              the app and code links, at the top of src/content/projects/{slug}.mdx
-            </Placeholder>
-          )}
           {links.length > 0 && (
             <ul className="mt-2 flex flex-wrap gap-x-6">
               {links.map(({ label, href }) => (
